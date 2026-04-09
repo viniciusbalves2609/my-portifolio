@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vinicius Barbosa — Cloud & Infrastructure Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080c10;
+    --bg2: #0d1117;
+    --bg3: #161b22;
+    --border: #21262d;
+    --accent: #00d4aa;
+    --accent2: #f78166;
+    --accent3: #79c0ff;
+    --text: #e6edf3;
+    --muted: #7d8590;
+    --card: #0d1117;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,170,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,170,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(8,12,16,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+
+  .nav-logo {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-logo span { color: var(--muted); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 100px 6vw 60px;
+    z-index: 1;
+  }
+
+  .hero-content { max-width: 800px; }
+
+  .hero-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 20px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .hero h1 {
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero h1 .last {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(0,212,170,0.4);
+  }
+
+  .hero-subtitle {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    color: var(--accent3);
+    margin: 1.5rem 0 2rem;
+    line-height: 1.6;
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 600px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    padding: 0.75rem 1.75rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  .btn-primary:hover {
+    background: #00f5c4;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(0,212,170,0.25);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--accent3);
+    border: 1px solid rgba(121,192,255,0.3);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--accent3);
+    background: rgba(121,192,255,0.06);
+    transform: translateY(-1px);
+  }
+
+  /* STATUS BAR */
+  .status-bar {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .status-item {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .status-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* SECTIONS */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 80px 6vw;
+  }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800;
+    margin-bottom: 3rem;
+    letter-spacing: -0.02em;
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1.5px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .project-card {
+    background: var(--bg2);
+    padding: 2rem;
+    transition: background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .project-card:hover { background: var(--bg3); }
+  .project-card:hover::before { opacity: 1; }
+
+  .project-icon {
+    width: 40px; height: 40px;
+    background: rgba(0,212,170,0.08);
+    border: 1px solid rgba(0,212,170,0.2);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .project-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+
+  .project-desc {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+  }
+
+  .project-impact {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    background: rgba(0,212,170,0.07);
+    border: 1px solid rgba(0,212,170,0.15);
+    border-radius: 4px;
+    padding: 0.3rem 0.7rem;
+    display: inline-block;
+    margin-bottom: 1.25rem;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--accent3);
+    background: rgba(121,192,255,0.07);
+    border: 1px solid rgba(121,192,255,0.15);
+    border-radius: 3px;
+    padding: 0.2rem 0.5rem;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+
+  .skill-block {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .skill-block:hover {
+    border-color: rgba(0,212,170,0.3);
+    transform: translateY(-2px);
+  }
+
+  .skill-block-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .skill-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--text);
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 0.25rem 0.6rem;
+    transition: all 0.15s;
+  }
+
+  .skill-pill:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* CERTS */
+  .certs-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .cert-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.6rem 1rem;
+    transition: all 0.2s;
+  }
+
+  .cert-badge:hover {
+    border-color: rgba(0,212,170,0.35);
+    background: var(--bg3);
+  }
+
+  .cert-icon {
+    width: 28px; height: 28px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+
+  .cert-icon.ms { background: rgba(0,114,198,0.2); }
+  .cert-icon.aws { background: rgba(255,153,0,0.15); }
+  .cert-icon.ft { background: rgba(238,50,36,0.15); }
+
+  .cert-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .cert-vendor {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+  }
+
+  /* TIMELINE */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-bottom: 2.5rem;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2.35rem;
+    top: 8px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px rgba(0,212,170,0.5);
+  }
+
+  .timeline-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+
+  .timeline-role {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+  }
+
+  .timeline-company {
+    font-size: 0.9rem;
+    color: var(--accent3);
+    margin-bottom: 0.75rem;
+  }
+
+  .timeline-desc {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  /* FOOTER */
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 6vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: gap;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .footer-links a {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--accent); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-content > * {
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-content > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-content > *:nth-child(2) { animation-delay: 0.2s; }
+  .hero-content > *:nth-child(3) { animation-delay: 0.3s; }
+  .hero-content > *:nth-child(4) { animation-delay: 0.4s; }
+  .hero-content > *:nth-child(5) { animation-delay: 0.5s; }
+  .hero-content > *:nth-child(6) { animation-delay: 0.6s; }
+
+  /* TERMINAL BLINK */
+  .blink {
+    animation: blink 1s step-end infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0;
+  }
+
+  /* NUMBERS */
+  .numbers-row {
+    display: flex;
+    gap: 3rem;
+    flex-wrap: wrap;
+    margin-bottom: 4rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .number-item {}
+
+  .number-val {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+
+  .number-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .hero h1 { font-size: 2.8rem; }
+    .numbers-row { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo"><span>~/</span>vinicius-barbosa</div>
+  <ul class="nav-links">
+    <li><a href="#projetos">projetos</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#experiencia">experiência</a></li>
+    <li><a href="#contato">contato</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">Cloud & Infrastructure Engineer</div>
+    <h1>Vinicius<br><span class="last">Barbosa</span></h1>
+    <div class="hero-subtitle">
+      $ aws sts get-caller-identity --profile prod<span class="blink">█</span>
+    </div>
+    <p class="hero-desc">
+      Mais de 10 anos arquitetando ecossistemas <strong style="color:var(--text)">Multi-Cloud</strong> que unem
+      performance, segurança e eficiência operacional. Especialista em converter
+      infraestruturas tradicionais em operações modernas, automatizadas e
+      orientadas a resultados de negócio.
+    </p>
+    <div class="hero-actions">
+      <a href="https://www.linkedin.com/in/vinicius-barbosa-baaa30141/" target="_blank" class="btn btn-primary">LinkedIn</a>
+      <a href="#projetos" class="btn btn-outline">ver projetos</a>
+    </div>
+    <div class="status-bar">
+      <div class="status-item"><span class="status-dot"></span> disponível para oportunidades</div>
+      <div class="status-item">📍 São Paulo, SP</div>
+      <div class="status-item">✉️ vinicius.balves26@outlook.com</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PROJETOS -->
+<section id="projetos">
+  <div class="section-label">// projetos</div>
+  <h2 class="section-title">Projetos de Alto Impacto</h2>
+
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-icon">⚡</div>
+      <div class="project-title">Sistema de Helpdesk Full-Stack & Serverless</div>
+      <p class="project-desc">Arquitetei e desenvolvi um sistema moderno de Service Desk com React e TypeScript no front-end, AWS Lambda e API Gateway no back-end, com pipelines CI/CD completos e reports de KPI integrados.</p>
+      <div class="project-impact">↑ produtividade operacional</div>
+      <div class="project-tags">
+        <span class="tag">React</span>
+        <span class="tag">TypeScript</span>
+        <span class="tag">AWS Lambda</span>
+        <span class="tag">API Gateway</span>
+        <span class="tag">CI/CD</span>
+        <span class="tag">Serverless Framework</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">🔐</div>
+      <div class="project-title">Automação de Onboarding/Offboarding</div>
+      <p class="project-desc">Projetei fluxos críticos de identidade integrando AWS Lambda com Azure AD, eliminando 99% dos erros manuais e otimizando a produtividade de RH e Segurança com zero intervenção manual.</p>
+      <div class="project-impact" style="color:var(--accent2);background:rgba(247,129,102,0.07);border-color:rgba(247,129,102,0.2)">99% redução de erros manuais</div>
+      <div class="project-tags">
+        <span class="tag">AWS Lambda</span>
+        <span class="tag">Azure AD</span>
+        <span class="tag">Python</span>
+        <span class="tag">IAM</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">🌐</div>
+      <div class="project-title">Arquitetura Multi-Cloud com Function Apps</div>
+      <p class="project-desc">Liderança técnica na implementação de Azure Function Apps (Python e PowerShell) e AWS Lambda, reduzindo em mais de 80% o tempo em tarefas manuais através de automação inteligente.</p>
+      <div class="project-impact">↓ 80% tempo em tarefas manuais</div>
+      <div class="project-tags">
+        <span class="tag">Azure Functions</span>
+        <span class="tag">Python</span>
+        <span class="tag">PowerShell</span>
+        <span class="tag">AWS Lambda</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">💰</div>
+      <div class="project-title">Cultura FinOps & Infrastructure as Code</div>
+      <p class="project-desc">Especialista em otimização de custos e governança com Terraform e CloudFormation, aplicando práticas de Right-sizing e S3 Lifecycle para máxima eficiência financeira nos ambientes cloud.</p>
+      <div class="project-impact" style="color:var(--accent3);background:rgba(121,192,255,0.07);border-color:rgba(121,192,255,0.2)">otimização de custos cloud</div>
+      <div class="project-tags">
+        <span class="tag">Terraform</span>
+        <span class="tag">CloudFormation</span>
+        <span class="tag">FinOps</span>
+        <span class="tag">S3 Lifecycle</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">// expertise</div>
+  <h2 class="section-title">Expertise Técnica</h2>
+
+  <div class="numbers-row">
+    <div class="number-item">
+      <div class="number-val">10+</div>
+      <div class="number-label">anos de experiência</div>
+    </div>
+    <div class="number-item">
+      <div class="number-val">2</div>
+      <div class="number-label">cloud providers</div>
+    </div>
+    <div class="number-item">
+      <div class="number-val">99%</div>
+      <div class="number-label">redução de erros</div>
+    </div>
+    <div class="number-item">
+      <div class="number-val">80%+</div>
+      <div class="number-label">redução de tarefas manuais</div>
+    </div>
+  </div>
+
+  <div class="skills-grid">
+    <div class="skill-block">
+      <div class="skill-block-title">☁️ AWS Cloud</div>
+      <div class="skill-list">
+        <span class="skill-pill">Lambda</span>
+        <span class="skill-pill">API Gateway</span>
+        <span class="skill-pill">S3</span>
+        <span class="skill-pill">EC2</span>
+        <span class="skill-pill">VPC</span>
+        <span class="skill-pill">Route 53</span>
+        <span class="skill-pill">Amplify</span>
+        <span class="skill-pill">Cognito</span>
+        <span class="skill-pill">CloudWatch</span>
+        <span class="skill-pill">IAM</span>
+        <span class="skill-pill">DynamoDB</span>
+        <span class="skill-pill">CodeCommit</span>
+        <span class="skill-pill">CloudFormation</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-block-title">🔷 Microsoft Azure</div>
+      <div class="skill-list">
+        <span class="skill-pill">Azure AD</span>
+        <span class="skill-pill">Functions</span>
+        <span class="skill-pill">VNets</span>
+        <span class="skill-pill">VMs</span>
+        <span class="skill-pill">Blob Storage</span>
+        <span class="skill-pill">Azure Files</span>
+        <span class="skill-pill">Storage Account</span>
+        <span class="skill-pill">Microsoft 365</span>
+        <span class="skill-pill">Intune MDM/MAM</span>
+        <span class="skill-pill">Purview</span>
+        <span class="skill-pill">Defender</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-block-title">⚙️ DevOps & IaC</div>
+      <div class="skill-list">
+        <span class="skill-pill">Terraform</span>
+        <span class="skill-pill">CloudFormation</span>
+        <span class="skill-pill">Serverless Framework</span>
+        <span class="skill-pill">GitHub Actions</span>
+        <span class="skill-pill">CI/CD Pipelines</span>
+        <span class="skill-pill">Docker</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-block-title">💻 Desenvolvimento & Automação</div>
+      <div class="skill-list">
+        <span class="skill-pill">Python</span>
+        <span class="skill-pill">TypeScript</span>
+        <span class="skill-pill">React</span>
+        <span class="skill-pill">PowerShell</span>
+        <span class="skill-pill">Power Automate</span>
+        <span class="skill-pill">N8N</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-block-title">🛡️ Segurança</div>
+      <div class="skill-list">
+        <span class="skill-pill">Fortinet FortiGate</span>
+        <span class="skill-pill">EDR Sophos</span>
+        <span class="skill-pill">Microsoft Security</span>
+        <span class="skill-pill">Conditional Access</span>
+        <span class="skill-pill">Zero Trust</span>
+        <span class="skill-pill">Gestão de Identidades</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-block-title">🖥️ Infraestrutura On-Premise</div>
+      <div class="skill-list">
+        <span class="skill-pill">Active Directory</span>
+        <span class="skill-pill">DNS / DHCP</span>
+        <span class="skill-pill">GPOs</span>
+        <span class="skill-pill">Windows Server</span>
+        <span class="skill-pill">Linux</span>
+        <span class="skill-pill">VMware / Hyper-V</span>
+        <span class="skill-pill">Aruba Controller</span>
+        <span class="skill-pill">SQL Server</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CERTS -->
+  <div style="margin-top:3rem">
+    <div class="section-label" style="margin-bottom:1.25rem">// certificações</div>
+    <div class="certs-row">
+      <div class="cert-badge">
+        <div class="cert-icon ms">🔷</div>
+        <div>
+          <div class="cert-name">AZ-900</div>
+          <div class="cert-vendor">Microsoft Azure</div>
+        </div>
+      </div>
+      <div class="cert-badge">
+        <div class="cert-icon ms">🔷</div>
+        <div>
+          <div class="cert-name">SC-900</div>
+          <div class="cert-vendor">Microsoft Security</div>
+        </div>
+      </div>
+      <div class="cert-badge">
+        <div class="cert-icon ms">🔷</div>
+        <div>
+          <div class="cert-name">MS-900</div>
+          <div class="cert-vendor">Microsoft 365</div>
+        </div>
+      </div>
+      <div class="cert-badge">
+        <div class="cert-icon aws">🟠</div>
+        <div>
+          <div class="cert-name">CLF-C02</div>
+          <div class="cert-vendor">AWS Cloud Practitioner</div>
+        </div>
+      </div>
+      <div class="cert-badge">
+        <div class="cert-icon ft">🔴</div>
+        <div>
+          <div class="cert-name">NSE 1, 2, 3</div>
+          <div class="cert-vendor">Fortinet</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- EXPERIÊNCIA -->
+<section id="experiencia">
+  <div class="section-label">// experiência</div>
+  <h2 class="section-title">Trajetória Profissional</h2>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-meta">04/2022 — atual</div>
+      <div class="timeline-role">Analista de TI / Infraestrutura Cloud</div>
+      <div class="timeline-company">Jive Investments — São Paulo</div>
+      <div class="timeline-desc">
+        Liderança de projetos estratégicos de Cloud e Segurança, atuando como ponto focal técnico desde a arquitetura até a implementação em ambientes AWS e Azure. Gestão de ambientes multi-cloud, desenvolvimento de automações com Python e Power Automate, e fortalecimento da postura de cibersegurança com FortiGate, EDR Sophos e Microsoft Security.
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-meta">03/2020 — 12/2021</div>
+      <div class="timeline-role">Analista Residente de TI</div>
+      <div class="timeline-company">Penso Tecnologia — São Paulo</div>
+      <div class="timeline-desc">
+        Responsável pelo helpdesk N2/N3, gerenciamento do ambiente Azure (VMs, VNets, Resource Groups), Microsoft 365 e servidores. Controle de atendimento via ITSM, monitoramento, firewall e backup.
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-meta">04/2017 — 12/2019</div>
+      <div class="timeline-role">Assistente de TI</div>
+      <div class="timeline-company">Flog Indústria e Comércio — São Paulo</div>
+      <div class="timeline-desc">
+        Helpdesk N1/N2, administração de servidor de arquivos, Active Directory e suporte a Microsoft 365, SharePoint e Exchange. Serviços de infraestrutura e cabeamento.
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-meta">02/2014 — 12/2016</div>
+      <div class="timeline-role">Auxiliar de TI</div>
+      <div class="timeline-company">5R Properties LTDA — São Paulo</div>
+      <div class="timeline-desc">
+        Helpdesk, manutenção de equipamentos, suporte Microsoft 365 e acompanhamento do sistema Mega ERP. Controle de ativos e gestão de contas mensais do departamento de TI.
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONTATO -->
+<section id="contato" style="padding-bottom:60px">
+  <div class="section-label">// contato</div>
+  <h2 class="section-title">Vamos Conversar</h2>
+  <p style="color:var(--muted);font-size:1rem;max-width:500px;line-height:1.8;margin-bottom:2rem">
+    Aberto a novas oportunidades, projetos de arquitetura cloud e consultoria em infraestrutura e segurança.
+  </p>
+  <div style="display:flex;gap:1rem;flex-wrap:wrap">
+    <a href="https://www.linkedin.com/in/vinicius-barbosa-baaa30141/" target="_blank" class="btn btn-primary">LinkedIn</a>
+    <a href="mailto:vinicius.balves26@outlook.com" class="btn btn-outline">vinicius.balves26@outlook.com</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">vinicius-barbosa © 2025</div>
+  <div class="footer-links">
+    <a href="https://www.linkedin.com/in/vinicius-barbosa-baaa30141/" target="_blank">linkedin</a>
+    <a href="mailto:vinicius.balves26@outlook.com">email</a>
+    <a href="#">github</a>
+  </div>
+</footer>
+
+</body>
+</html>
